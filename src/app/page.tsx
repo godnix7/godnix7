@@ -1,7 +1,7 @@
-import Experience from "@/components/Experience";
+import Site from "@/components/v4/Site";
 import { getGitHub } from "@/lib/github";
 
 export default async function Home() {
   const gh = await getGitHub();
-  return <Experience gh={gh} />;
+  return <Site gh={gh} />;
 }

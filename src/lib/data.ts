@@ -16,11 +16,30 @@ export type Project = {
   blurb: string;
   tech: string[];
   live?: string;
+  demo?: string; // live, runnable demo on project.nischay.tech
 };
 
 // Curated copy for repos on github.com/godnix7. Stars / language / last push are
 // refreshed from the GitHub API at build + hourly revalidation (see lib/github.ts).
 export const projects: Project[] = [
+  {
+    repo: "MotionSense---Deep-Learning-Project",
+    title: "MotionSense",
+    kicker: "Real-time human activity recognition",
+    blurb:
+      "MobileNetV3-Large + LSTM trained on UCF101 recognises six activities from ~2 s of motion. The trained model runs live in the browser: webcam, video analysis, model insights.",
+    tech: ["PyTorch", "MobileNetV3", "LSTM", "ONNX Runtime Web"],
+    demo: "https://project.nischay.tech/projects/motionsense",
+  },
+  {
+    repo: "Unimonitor",
+    title: "UniMonitor",
+    kicker: "Linux system monitoring toolkit",
+    blurb:
+      "A modular Bash toolkit for system info, CPU, memory, disks, processes, network and health reports. Run the real scripts on a cloud Linux sandbox from a web terminal.",
+    tech: ["Bash", "Linux", "/proc", "awk"],
+    demo: "https://project.nischay.tech/projects/unimonitor",
+  },
   {
     repo: "MediLocker",
     title: "MediLocker",

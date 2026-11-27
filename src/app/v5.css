@@ -24,7 +24,7 @@
 .j-rail span { font: 500 11px var(--font-mono), monospace; color: var(--muted); opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; white-space: nowrap; }
 .j-rail li.on i { width: 36px; background: var(--accent); }
 .j-rail li.on span, .j-rail:hover span { opacity: 1; transform: none; }
-.j-rail li.on span { color: var(--ink); }
+.j-rail li.on span { color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
 
 /* stations */
 .j-stop { min-height: 100svh; display: flex; align-items: center; padding: 96px clamp(18px, 6vw, 96px) 48px; }

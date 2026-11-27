@@ -133,7 +133,12 @@ export default function Journey({ gh }: { gh: GitHubSnapshot }) {
           <div className="j-copy">
             <p className="j-tag">Backend &amp; AI engineer · Bengaluru</p>
             <h1>I build things<br />you can <em>walk through</em>.</h1>
-            <p className="j-lead">I&apos;m {profile.name}. Secure APIs, real-time platforms and deep-learning projects. Scroll to see them.</p>
+            <p className="j-lead">Hi, I&apos;m Nischay. Here&apos;s what I make:</p>
+            <ul className="j-what">
+              <li><strong>Secure backends</strong><span>APIs and databases that keep your data safe</span></li>
+              <li><strong>Live apps</strong><span>Screens that update instantly, like hackathon scoring</span></li>
+              <li><strong>AI tools</strong><span>Models that read video: exercises and deepfakes</span></li>
+            </ul>
             <dl className="j-stats">
               <div><dt>{gh.publicRepos}</dt><dd>public repos</dd></div>
               <div><dt>{totalStars || "—"}</dt><dd>GitHub stars</dd></div>

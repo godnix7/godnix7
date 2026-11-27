@@ -213,27 +213,6 @@ function Floor({ length }: { length: number }) {
   );
 }
 
-/** Distance markers: slim posts along the way that give a sense of speed. */
-function Posts({ count }: { count: number }) {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  useEffect(() => {
-    const m = new THREE.Matrix4();
-    for (let i = 0; i < count; i++) {
-      const side = i % 2 ? 1 : -1;
-      const h = 0.4 + ((i * 7) % 5) * 0.28;
-      m.compose(new THREE.Vector3(side * (7 + ((i * 13) % 4)), h / 2, 6 - i * 3.1), new THREE.Quaternion(), new THREE.Vector3(0.07, h, 0.07));
-      ref.current!.setMatrixAt(i, m);
-    }
-    ref.current!.instanceMatrix.needsUpdate = true;
-  }, [count]);
-  return (
-    <instancedMesh ref={ref} args={[undefined, undefined, count]}>
-      <boxGeometry />
-      <meshBasicMaterial color="#9aa8bd" />
-    </instancedMesh>
-  );
-}
-
 function Rig({ progress, snap }: { progress: React.MutableRefObject<number>; snap: boolean }) {
   const current = useRef(progress.current);
   const look = useRef(new THREE.Vector3());
@@ -289,7 +268,6 @@ function Content() {
   return (
     <>
       <Floor length={length} />
-      <Posts count={Math.round(length / 3.1)} />
 
       {hero.map((c, i) => (
         <Screen key={`h-${c.id}`} card={c} position={[heroSpots[i][0] * fit, heroSpots[i][1], heroSpots[i][2]]} width={heroSpots[i][3] * fit} rotation={-0.32} phase={i * 1.7} />

@@ -1,7 +1,7 @@
-import Site from "@/components/v4/Site";
+import Journey from "@/components/v5/Journey";
 import { getGitHub } from "@/lib/github";
 
 export default async function Home() {
   const gh = await getGitHub();
-  return <Site gh={gh} />;
+  return <Journey gh={gh} />;
 }

@@ -31,7 +31,7 @@ function Shot({ id }: { id: string }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img src={c.shot} alt={`${c.title} screenshot`} loading="lazy" />
       ) : (
-        <pre>{(c.lines ?? [c.title, c.kicker]).join("\n")}</pre>
+        <pre>{[c.title, c.kicker].join("\n")}</pre>
       )}
     </a>
   );
@@ -137,7 +137,7 @@ export default function Journey({ gh }: { gh: GitHubSnapshot }) {
             <ul className="j-what">
               <li><strong>Secure backends</strong><span>APIs and databases that keep your data safe</span></li>
               <li><strong>Live apps</strong><span>Screens that update instantly, like hackathon scoring</span></li>
-              <li><strong>AI tools</strong><span>Models that read video: exercises and deepfakes</span></li>
+              <li><strong>AI tools</strong><span>Deepfake video detection and chatbots</span></li>
             </ul>
             <dl className="j-stats">
               <div><dt>{gh.publicRepos}</dt><dd>public repos</dd></div>

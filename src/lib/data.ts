@@ -22,22 +22,6 @@ export type Project = {
 // refreshed from the GitHub API at build + hourly revalidation (see lib/github.ts).
 export const projects: Project[] = [
   {
-    repo: "MotionSense---Deep-Learning-Project",
-    title: "MotionSense",
-    kicker: "Real-time human activity recognition",
-    blurb:
-      "MobileNetV3-Large + LSTM trained on UCF101 recognises six activities from ~2 s of motion. Exported to ONNX so inference can run entirely in a browser.",
-    tech: ["PyTorch", "MobileNetV3", "LSTM", "ONNX Runtime Web"],
-  },
-  {
-    repo: "Unimonitor",
-    title: "UniMonitor",
-    kicker: "Linux system monitoring toolkit",
-    blurb:
-      "A modular Bash toolkit for system info, CPU, memory, disks, processes, network and health reports.",
-    tech: ["Bash", "Linux", "/proc", "awk"],
-  },
-  {
     repo: "MediLocker",
     title: "MediLocker",
     kicker: "Zero-trust health records",

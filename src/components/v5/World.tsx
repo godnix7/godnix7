@@ -56,14 +56,6 @@ function useScreenTexture(card: Card) {
       if (img) {
         const s = Math.max(W / img.width, (H - 60) / img.height);
         ctx.drawImage(img, (W - img.width * s) / 2, 60, img.width * s, img.height * s);
-      } else if (card.lines) {
-        ctx.fillStyle = "#f6f8fb";
-        ctx.fillRect(0, 60, W, H - 60);
-        ctx.font = "500 44px ui-monospace, Consolas, monospace";
-        card.lines.forEach((l, i) => {
-          ctx.fillStyle = l.startsWith("$") ? AMBER : NAVY;
-          ctx.fillText(l, 70, 170 + i * 80);
-        });
       } else {
         const g = ctx.createLinearGradient(0, 60, W, H);
         g.addColorStop(0, "#ffffff");

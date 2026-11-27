@@ -14,7 +14,6 @@ import ReactiveHeadline from "./ReactiveHeadline";
 const DotField = dynamic(() => import("./DotField"), { ssr: false });
 
 const NAV = [
-  ["Live", "live"],
   ["Work", "work"],
   ["Index", "index"],
   ["Stack", "stack"],
@@ -79,7 +78,7 @@ function WorkGallery({ gh }: { gh: GitHubSnapshot }) {
     <section ref={section} id="work" className="v4-gallery" style={{ height: `calc(100vh + ${dist}px)` }}>
       <div className="v4-gallery-sticky">
         <div className="v4-wrap v4-gallery-top">
-          <p className="v4-kicker"><span>02</span>Selected work</p>
+          <p className="v4-kicker"><span>01</span>Selected work</p>
           <p className="v4-aside">Scroll to move through the case studies →</p>
         </div>
         <motion.div ref={track} className="v4-track" style={{ x }}>
@@ -120,7 +119,7 @@ function WorkGallery({ gh }: { gh: GitHubSnapshot }) {
 
 /* ------------------------------------------------------------ index with hover preview */
 function ProjectIndex({ gh }: { gh: GitHubSnapshot }) {
-  const rest = projects.filter((p) => !featured[p.repo] && !p.demo);
+  const rest = projects.filter((p) => !featured[p.repo]);
   const [hover, setHover] = useState<string | null>(null);
   const preview = useRef<HTMLDivElement>(null);
   const onMove = (e: React.MouseEvent) => {
@@ -130,7 +129,7 @@ function ProjectIndex({ gh }: { gh: GitHubSnapshot }) {
   return (
     <section id="index" className="v4-section">
       <div className="v4-wrap">
-        <Head n="03" kicker="Index" title={<>More things I&apos;ve <em>built</em>.</>} aside="Hover a row for a preview. Every repo is public on GitHub." />
+        <Head n="02" kicker="Index" title={<>More things I&apos;ve <em>built</em>.</>} aside="Hover a row for a preview. Every repo is public on GitHub." />
         <ul className="v4-index" onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
           {rest.map((p, i) => {
             const stat = gh.repos[p.repo];
@@ -180,7 +179,6 @@ export default function Site({ gh }: { gh: GitHubSnapshot }) {
     }, {}),
   ).sort((a, b) => b[1] - a[1]);
   const recent = [...repoList].sort((a, b) => +new Date(b.pushedAt) - +new Date(a.pushedAt)).slice(0, 5);
-  const demos = projects.filter((p) => p.demo);
   const marquee = stack.flatMap((s) => s.items);
 
   return (
@@ -190,7 +188,7 @@ export default function Site({ gh }: { gh: GitHubSnapshot }) {
         <nav>
           {NAV.map(([l, id]) => <a key={id} href={`#${id}`}>{l}</a>)}
         </nav>
-        <a className="v4-btn v4-btn-dark v4-btn-sm" href="https://project.nischay.tech">Project Lab <ArrowUpRight size={14} /></a>
+        <a className="v4-btn v4-btn-dark v4-btn-sm" href="#contact">Get in touch</a>
       </header>
 
       {/* HERO */}
@@ -204,11 +202,11 @@ export default function Site({ gh }: { gh: GitHubSnapshot }) {
           <ReactiveHeadline className="v4-title" lines={[{ text: "Nischay" }, { text: "Kademane", className: "v4-title-2" }]} />
           <motion.p className="v4-lead" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}>
             I build reliable backend systems and AI products, then make them <em>visible</em>: secure APIs, real-time platforms,
-            and deep-learning models that run live in your browser.
+            and applied deep-learning projects.
           </motion.p>
           <motion.div className="v4-cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.35 }}>
-            <a href="#live" className="v4-btn v4-btn-dark">Try my live demos <ArrowRight size={16} /></a>
-            <a href="#work" className="v4-btn v4-btn-light">Selected work</a>
+            <a href="#work" className="v4-btn v4-btn-dark">Selected work <ArrowRight size={16} /></a>
+            <a href="#contact" className="v4-btn v4-btn-light">Contact me</a>
             <a href={profile.github} target="_blank" rel="noreferrer" className="v4-btn v4-btn-ghost"><Code2 size={16} /> GitHub</a>
           </motion.div>
         </div>
@@ -223,55 +221,13 @@ export default function Site({ gh }: { gh: GitHubSnapshot }) {
         </div>
       </section>
 
-      {/* LIVE DEMOS */}
-      <section id="live" className="v4-section">
-        <div className="v4-wrap">
-          <Head n="01" kicker="Live now" title={<>Don&apos;t read about it. <em>Run it.</em></>} aside="Two projects you can use right now on project.nischay.tech: a neural network in your browser and a Linux toolkit on a real server." />
-          <div className="v4-live">
-            {demos.map((p, i) => (
-              <Reveal key={p.repo} delay={i * 0.08}>
-                <a className={`v4-live-row${i % 2 ? " rev" : ""}`} href={p.demo}>
-                  <div className="v4-live-media">
-                    {p.title === "MotionSense" ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src="/shots/motionsense.png" alt="MotionSense live recognition" loading="lazy" />
-                    ) : (
-                      <pre className="v4-term">
-                        <b>unimonitor@demo:~$</b> health{"\n"}
-                        SYSTEM HEALTH ANALYSIS{"\n"}
-                        ──────────────────────────────────{"\n"}
-                        {" "}CPU status     : <span>HEALTHY</span>  1.5%{"\n"}
-                        {" "}Memory status  : <span>HEALTHY</span>  9.0%{"\n"}
-                        {" "}Disk status    : <span>HEALTHY</span>  6%{"\n"}
-                        {" "}Load status    : <span>HEALTHY</span>  0.00 0.00{"\n"}
-                        {"\n"}
-                        {" "}Overall status : <span>HEALTHY</span>{"\n"}
-                        <b>unimonitor@demo:~$</b> uname -a▌
-                      </pre>
-                    )}
-                    <span className="v4-live-badge"><i /> Live demo</span>
-                  </div>
-                  <div className="v4-live-copy">
-                    <p className="v4-role">{p.kicker}</p>
-                    <h3>{p.title}</h3>
-                    <p>{p.blurb}</p>
-                    <div className="v4-chips">{p.tech.map((t) => <span key={t}>{t}</span>)}</div>
-                    <span className="v4-live-cta">{p.title === "MotionSense" ? "Open the model" : "Open the terminal"} <ArrowRight size={16} /></span>
-                  </div>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <WorkGallery gh={gh} />
       <ProjectIndex gh={gh} />
 
       {/* CAPABILITIES */}
       <section className="v4-section">
         <div className="v4-wrap">
-          <Head n="04" kicker="What I do" title={<>Engineering that <em>holds up</em>.</>} />
+          <Head n="03" kicker="What I do" title={<>Engineering that <em>holds up</em>.</>} />
           <div className="v4-caps">
             {capabilities.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.08} className="v4-cap">
@@ -286,7 +242,7 @@ export default function Site({ gh }: { gh: GitHubSnapshot }) {
 
       {/* STACK MARQUEE */}
       <section id="stack" className="v4-stack" aria-label="Tech stack">
-        <div className="v4-wrap"><p className="v4-kicker"><span>05</span>Toolbox</p></div>
+        <div className="v4-wrap"><p className="v4-kicker"><span>04</span>Toolbox</p></div>
         {[0, 1].map((row) => (
           <div key={row} className={`v4-marquee${row ? " rev" : ""}`}>
             <div>
@@ -306,7 +262,7 @@ export default function Site({ gh }: { gh: GitHubSnapshot }) {
       {/* GITHUB */}
       <section className="v4-section">
         <div className="v4-wrap">
-          <Head n="06" kicker="Open source" title={<>Live from <em>GitHub</em>.</>} aside={gh.ok ? "Synced from the GitHub API, refreshed hourly." : "Saved data; live sync is unavailable right now."} />
+          <Head n="05" kicker="Open source" title={<>Live from <em>GitHub</em>.</>} aside={gh.ok ? "Synced from the GitHub API, refreshed hourly." : "Saved data; live sync is unavailable right now."} />
           <div className="v4-gh">
             <Reveal>
               <p className="v4-gh-t">Languages across {repoList.length || gh.publicRepos} repositories</p>
@@ -340,7 +296,7 @@ export default function Site({ gh }: { gh: GitHubSnapshot }) {
       <section id="contact" className="v4-contact">
         <div className="v4-wrap v4-contact-grid">
           <Reveal>
-            <p className="v4-kicker"><span>07</span>Contact</p>
+            <p className="v4-kicker"><span>06</span>Contact</p>
             <h2>Let&apos;s build <em>something</em>.</h2>
             <p className="v4-aside">Open to full-time roles, internships and freelance work. I reply quickly.</p>
             <a className="v4-mail" href={`mailto:${profile.email}`}><Mail size={20} /> {profile.email}</a>
@@ -348,7 +304,6 @@ export default function Site({ gh }: { gh: GitHubSnapshot }) {
               <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
               <a href={profile.x} target="_blank" rel="noreferrer">X ↗</a>
-              <a href="https://project.nischay.tech">Project Lab ↗</a>
             </div>
           </Reveal>
           <Reveal delay={0.1} className="v4-form"><ContactForm /></Reveal>
